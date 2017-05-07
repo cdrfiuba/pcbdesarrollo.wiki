@@ -1,7 +1,7 @@
 **Placa de desarrollo**
 =======================
 
-En el siguiente [link](https://labi.fi.uba.ar/proyectos/documents/320) se encuentra un conjunto de documentos para armar la Placa de Desarrollo, configurar nuestra estación de trabajo y empezar a programar.
+En [[Documentos]] se encuentra un conjunto de documentos para armar la Placa de Desarrollo, configurar nuestra estación de trabajo y empezar a programar.
 
 Para saber qué componentes demos comprar, ver la [[Lista_de_componentes]]
 
