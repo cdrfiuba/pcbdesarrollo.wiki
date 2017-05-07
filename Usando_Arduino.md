@@ -7,13 +7,13 @@ Presume que uno ya conoce cómo instalar y utilizar Arduino y sólo se ocupa de 
 Instalar Arduino
 ----------------
 
-Descargamos la última versión de Arduino \[1\] correspondiente a la plataforma que utilizamos (Windows, Linux) y luego instalamos siguiendo las pasos indicados.
-LLamaremos @ ARDUINO\_PATH @ al directorio donde se ha instalado el programa. Las rutas indicadas en este tutorial tienen el formato de Linux, pero el mismo procedimiento tiene que andar en Windows.
+Descargamos la última versión de [Arduino](http://arduino.cc/en/Main/Software) correspondiente a la plataforma que utilizamos (Windows, Linux) y luego instalamos siguiendo las pasos indicados.
+LLamaremos `ARDUINO_PATH` al directorio donde se ha instalado el programa. Las rutas indicadas en este tutorial tienen el formato de Linux, pero el mismo procedimiento tiene que andar en Windows.
 
 Agregando la placa del Club
 ---------------------------
 
-Se debe modificar el archivo @ ARDUINO\_PATH/hardware/arduino/boards.txt @ para agregar la placa del Club.
+Se debe modificar el archivo `ARDUINO_PATH/hardware/arduino/boards.txt` para agregar la placa del Club.
 Se debe agregar el siguiente código al final del archivo:
 
     ##############################################################
@@ -39,28 +39,29 @@ Se debe agregar el siguiente código al final del archivo:
 
     ##############################################################
 
-La línea @ cdr.build.f\_cpu=8000000UL @ debe indicar la frecuencia de trabajo del microcontrolador. Si se está utilizando el cristal externo, debemos reemplazar dicho número por 18432000UL.
+La línea `cdr.build.f_cpu=8000000UL` debe indicar la frecuencia de trabajo del microcontrolador. Si se está utilizando el cristal externo, debemos reemplazar dicho número por 18432000UL.
 
-La línea @ cdr.build.mcu=atmega88pa @ debe indicar el microcontrolador utilizado. Las opciones, dentro de los microcontroladores utilizados en el club, son atmega8/88/88a/88p/88pa.
+La línea `cdr.build.mcu=atmega88pa` debe indicar el microcontrolador utilizado. Las opciones, dentro de los microcontroladores utilizados en el club, son atmega8/88/88a/88p/88pa.
 
 Definiendo el toolchain
 -----------------------
 
-El software Arduino trae todas las herramientas para compilar el programa. De cualquier forma, la versión que trae puede ser un poco antigua. Para hacer que Arduino use las herramientas ya preinstaladas en nuestra computadora, debemos borrar el directorio @ ARDUINO\_PATH/hardware/tools @ (sugerencia: cambiar el nombre del directorio `tools` en lugar de borrarlo).
-Es importante recordar que debemos ya tener un toolchain para AVR. En linux esto se consigue instalando los paquetes @ avr-gcc `, ` avr-libc @ y @ avrdude @. En windows se obtiene instalando WinAVR \[2\]
+El software Arduino trae todas las herramientas para compilar el programa. De cualquier forma, la versión que trae puede ser un poco antigua. Para hacer que Arduino use las herramientas ya preinstaladas en nuestra computadora, debemos borrar el directorio `ARDUINO_PATH/hardware/tools` (sugerencia: cambiar el nombre del directorio `tools` en lugar de borrarlo).
+Es importante recordar que debemos ya tener un toolchain para AVR. En linux esto se consigue instalando los paquetes `avr-gcc`, `avr-libc` y `avrdude`. En windows se obtiene instalando [WinAVR](http://winavr.sourceforge.net/index.html)
 
 Iniciando un proyecto
 ---------------------
 
 Al abrir un sketch nuevo, debemos indicar que utilizaremos la placa del Club de Robótica.
-Para esto vamos a @ Herramientas ~~&gt; Tarjeta~~&gt; Placa Club de Robótica w/atmega8/88 @
+Para esto vamos a `Herramientas -> Tarjeta -> Placa Club de Robótica w/atmega8/88`
 
 Definición de pines
 -------------------
 
 La definición de los pines coincide con la de un atmega8/88
-En el archivo @ ARDUINO\_PATH/hardware/arduino/variants/standard/pins\_arduino.h @ se encuentra el siguiente diagrama (ASCIII) que muestra cómo está mapeado cada pin del microcontrolador
+En el archivo `ARDUINO_PATH/hardware/arduino/variants/standard/pins_arduino.h` se encuentra el siguiente diagrama (ASCIII) que muestra cómo está mapeado cada pin del microcontrolador
 
+```
     ATMEL ATMEGA8 & 88 & 168 / ARDUINO
 
                      +-\/-+
@@ -79,15 +80,16 @@ En el archivo @ ARDUINO\_PATH/hardware/arduino/variants/standard/pins\_arduino.h
          (D 7) PD7 13|    |16  PB2 (D 10) PWM
          (D 8) PB0 14|    |15  PB1 (D 9) PWM
                      +----+
+```
 
 Por ejemplo, el Led1 en la Placa de Desarrollo está conectado al pin 26 (PC3). Para encenderlo, debemos indicar que esta conectado al Pin 17 (digital).
 
 Cargando el programa
 --------------------
 
-Una vez generado y compilado nuestro proyecto, para cargar el programa con el programador del club \[3\], debemos:
-1) seleccionar el programador: @ Herramientas ~~&gt; Programador~~&gt; USBtinyISP @
-2) usar la opción @ Archivo -&gt; Cargar usando el programador @ o @ Ctrl+Shift+U @
+Una vez generado y compilado nuestro proyecto, para cargar el programa con el [programador del club](https://github.com/cdrfiuba/programador), debemos:
+1) seleccionar el programador: `Herramientas -> Programador -> USBtinyISP`
+2) usar la opción `Archivo -> Cargar usando el programador` o `Ctrl+Shift+U`
 
 Problemas conocidos
 ===================
@@ -95,7 +97,3 @@ Problemas conocidos
 La versión de arduino que se encuentra en los repositorios de ubuntu está desactulizada. Es importante bajar la última versión del soft de la página de Arduino.
 
 Si se intenta cargar el programa con el icono "Cargar" en la barra de herramientas de la interfaz de Arduino, no va a funcionar, ya que eso es para cargar utilizando el bootloader. Hay que elegir la opción de "Cargar utilizando el programador".
-------------------------------------------------------------
-\[1\] http://arduino.cc/en/Main/Software
-\[2\] http://winavr.sourceforge.net/index.html
-\[3\] https://labi.fi.uba.ar/proyectos/projects/programador
