@@ -17,13 +17,13 @@ Fotos de la Placa de Desarrollo:
 Versión 1.0
 -----------
 
-[[https://raw.githubusercontent.com/wiki/cdrfiuba/pcbdesarrollo/placa_frente.jpg|alt=Placa Frente]]
-[[https://raw.githubusercontent.com/wiki/cdrfiuba/pcbdesarrollo/placa_atras.jpg|alt=Placa Atrás]]
+[[placa_frente.jpg|alt=Placa Frente]]
+[[placa_atras.jpg|alt=Placa Atrás]]
 
 Versión 0.9
 -----------
 
 Versión construida en placa experimental
 
-[[https://raw.githubusercontent.com/wiki/cdrfiuba/pcbdesarrollo/cobre.jpg|alt=Lado Cobre]]
-[[https://raw.githubusercontent.com/wiki/cdrfiuba/pcbdesarrollo/componentes.jpg|alt=Lado Componentes]]
+[[cobre.jpg|alt=Lado Cobre]]
+[[componentes.jpg|alt=Lado Componentes]]
